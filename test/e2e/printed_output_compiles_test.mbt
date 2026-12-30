@@ -74,7 +74,7 @@ async fn assert_printed_fixture_compiles(
 /// construct of Step B; when locals stop being hoisted, the allowance below
 /// comes out and this test requires a clean compile.
 async test "printed quickjs fixture compiles under clang" {
-  let source = @fs.read_file(quickjs_preprocessed_fixture_path()).text()
+  let source = @fs.read_text(quickjs_preprocessed_fixture_path())
   assert_printed_fixture_compiles(source, "quickjs_printed_compiles", [
     "address-of-label", "indirect goto in function with no address-of-label",
   ])
