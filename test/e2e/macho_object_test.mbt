@@ -1070,7 +1070,7 @@ async test "direct macho object runs fixture matrix" {
     },
   ]
   for fixture in fixtures {
-    let source = @fs.read_file(fixture.path).text()
+    let source = @fs.read_text(fixture.path)
     let exit_code = run_source_direct_object_async(source, fixture.tag)
     inspect(exit_code, content=fixture.expected.to_string())
   }

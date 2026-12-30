@@ -274,8 +274,8 @@ fn run_command_exit_silent(cmd : String, tag : String) -> Int32 {
 async fn run_command_capture(cmd : String, tag : String) -> CommandResult {
   let output_path = temp_file_path(tag, cmd, ".out")
   let rc = moonbit_system(@utf8.encode(cmd + " > " + output_path + " 2>&1"))
-  let data = @fs.read_file(output_path)
-  { code: rc, output: data.text(), }
+  let output = @fs.read_text(output_path)
+  { code: rc, output, }
 }
 
 ///|
@@ -301,8 +301,8 @@ async fn run_command_capture_tail(
       "; exit $rc",
     ),
   )
-  let data = @fs.read_file(tail_path)
-  { code: rc, output: "full-output: " + output_path + "\n" + data.text(), }
+  let tail = @fs.read_text(tail_path)
+  { code: rc, output: "full-output: " + output_path + "\n" + tail, }
 }
 
 ///|
@@ -394,8 +394,7 @@ async fn preprocess_c_file(path : String, tag : String) -> String {
     "clang -E " + path + " -o " + preprocessed_path,
     "preprocess " + path,
   )
-  let data = @fs.read_file(preprocessed_path)
-  data.text()
+  @fs.read_text(preprocessed_path)
 }
 
 ///|
@@ -414,8 +413,7 @@ async fn preprocess_c_file_with_flags(
     shell_quote(preprocessed_path),
     "preprocess " + path,
   )
-  let data = @fs.read_file(preprocessed_path)
-  data.text()
+  @fs.read_text(preprocessed_path)
 }
 
 ///|

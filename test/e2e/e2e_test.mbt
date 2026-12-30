@@ -483,8 +483,7 @@ async test "run sizeof fixture" {
 
 ///|
 async test "compile c4_stripped fixture" {
-  let data = @fs.read_file("test/fixtures/c4_stripped.c")
-  let source = data.text()
+  let source = @fs.read_text("test/fixtures/c4_stripped.c")
   let assembly = compile(source)
   assert_true(assembly.contains("_main:"))
   assert_true(assembly.contains("_next:"))
@@ -494,8 +493,7 @@ async test "compile c4_stripped fixture" {
 
 ///|
 async test "parse tinycc stripped" {
-  let data = @fs.read_file(tinycc_preprocessed_fixture_path())
-  let source = data.text()
+  let source = @fs.read_text(tinycc_preprocessed_fixture_path())
   let assembly = compile(source)
   assert_true(assembly.contains("_main:"))
 }
@@ -1086,8 +1084,7 @@ async test "offsetof nested and array member designators fold to offsets" {
 
 ///|
 async test "parse quickjs preprocessed" {
-  let data = @fs.read_file(quickjs_preprocessed_fixture_path())
-  let source = data.text()
+  let source = @fs.read_text(quickjs_preprocessed_fixture_path())
   let assembly = compile(source)
   assert_true(assembly.contains("_JS_Eval:"))
 }

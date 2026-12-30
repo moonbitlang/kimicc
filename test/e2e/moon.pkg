@@ -17,8 +17,8 @@ import {
   "moonbitlang/core/quickcheck/splitmix",
   "moonbitlang/core/env",
   "moonbitlang/core/encoding/utf8",
-  "moonbitlang/async",
-  "moonbitlang/async/fs",
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs",
 } for "test"
 
 supported_targets = "+native"

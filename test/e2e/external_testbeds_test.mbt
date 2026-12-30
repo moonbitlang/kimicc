@@ -781,8 +781,8 @@ async fn compile_preprocessed_file_with_kimicc_object_path(
   tag : String,
 ) -> String {
   require_external_path(path, "preprocessed C testbed")
-  let data = @fs.read_file(path)
-  compile_source_to_object_path(data.text(), tag)
+  let source = @fs.read_text(path)
+  compile_source_to_object_path(source, tag)
 }
 
 ///|
@@ -791,8 +791,8 @@ async fn compile_preprocessed_file_with_kimicc_direct_object_path(
   tag : String,
 ) -> String {
   require_external_path(path, "preprocessed C testbed")
-  let data = @fs.read_file(path)
-  compile_source_to_direct_object_path(data.text(), tag)
+  let source = @fs.read_text(path)
+  compile_source_to_direct_object_path(source, tag)
 }
 
 ///|
@@ -801,8 +801,8 @@ async fn compile_preprocessed_file_with_strict_mir_object_path(
   tag : String,
 ) -> String {
   require_external_path(path, "preprocessed C testbed")
-  let data = @fs.read_file(path)
-  compile_source_to_strict_mir_object_path(data.text(), tag)
+  let source = @fs.read_text(path)
+  compile_source_to_strict_mir_object_path(source, tag)
 }
 
 ///|
@@ -883,10 +883,9 @@ async test "external TinyCC stripped compiler builds and emits smoke object when
   }
   let source_path = tinycc_preprocessed_fixture_path()
   require_external_path(source_path, "TinyCC stripped source")
-  let data = @fs.read_file(source_path)
+  let source = @fs.read_text(source_path)
   let object_path = compile_source_to_object_path(
-    data.text(),
-    "tinycc_external_stripped",
+    source, "tinycc_external_stripped",
   )
   let tcc_path = "/tmp/kimicc_tinycc_external"
   run_command_checked(
@@ -903,10 +902,9 @@ async test "external TinyCC stripped compiler direct object builds and emits smo
   }
   let source_path = tinycc_preprocessed_fixture_path()
   require_external_path(source_path, "TinyCC stripped source")
-  let data = @fs.read_file(source_path)
+  let source = @fs.read_text(source_path)
   let object_path = compile_source_to_direct_object_path(
-    data.text(),
-    "tinycc_direct_external_stripped",
+    source, "tinycc_direct_external_stripped",
   )
   let tcc_path = "/tmp/kimicc_tinycc_direct_external"
   run_command_checked(

@@ -11,8 +11,7 @@
 /// See `assert_roundtrips` in `cfront/printer` for why generation 1 and 2 may
 /// differ in declaration grouping while everything after is identical.
 async fn assert_fixture_roundtrips(path : String) -> Unit {
-  let data = @fs.read_file(path)
-  let source = data.text()
+  let source = @fs.read_text(path)
   let first = @parser.parse(source)
   let printed = @printer.print_program(first)
   let second = @parser.parse(printed)
